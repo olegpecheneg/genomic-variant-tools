@@ -75,3 +75,18 @@ RUN mkdir /tmp/build \
 ENV PATH=$SOFT/bcftools-1.25/bin:$PATH \
     BCFTOOLS=$SOFT/bcftools-1.25/bin/bcftools \
     BCFTOOLS_PLUGINS=$SOFT/bcftools-1.25/libexec/bcftools
+
+# VCFtools 0.1.17 (2025-05-15)
+RUN mkdir /tmp/build \
+    && cd /tmp/build \
+    && curl -fsSL --retry 3 https://github.com/vcftools/vcftools/releases/download/v0.1.17/vcftools-0.1.17.tar.gz -o source.tar \
+    && echo "b9e0e1c3e86533178edb35e02c6c4de9764324ea0973bebfbb747018c2d2a42c  source.tar" | sha256sum -c - \
+    && tar xf source.tar --strip-components=1 \
+    && ./configure --prefix=$SOFT/vcftools-0.1.17 \
+    && make -j"$(nproc)" \
+    && make install PMDIR=share/perl5 \
+    && cd / \
+    && rm -rf /tmp/build
+ENV PATH=$SOFT/vcftools-0.1.17/bin:$PATH \
+    VCFTOOLS=$SOFT/vcftools-0.1.17/bin/vcftools \
+    PERL5LIB=$SOFT/vcftools-0.1.17/share/perl5
