@@ -1,11 +1,27 @@
 name: Docker and SNP tests
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: docker build -t variant-tools .
-      - run: docker run --rm -v "$PWD:/work:ro" variant-tools bash scripts/check.sh
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Fetch the verified Ubuntu 22.04 image and build
+        shell: bash
+        run: |
+          digest=sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f
+          base="mirror.gcr.io/library/ubuntu:22.04@$digest"
+          if ! docker pull "$base"; then
+            echo "::warning::Google mirror unavailable. Trying the same digest on Docker Hub."
+            base="docker.io/library/ubuntu:22.04@$digest"
+            docker pull "$base"
+          fi
+          docker build --progress=plain --build-arg "UBUNTU_IMAGE=$base" -t variant-tools .
+
+      - name: Check tools, allele assignment and GRAF preprocessing
+        run: docker run --rm -v "$PWD:/work:ro" variant-tools bash scripts/check.sh

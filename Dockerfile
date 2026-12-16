@@ -1,4 +1,5 @@
-FROM ubuntu:22.04
+ARG UBUNTU_IMAGE=ubuntu:22.04
+FROM ${UBUNTU_IMAGE}
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 ENV SOFT=/soft
 
