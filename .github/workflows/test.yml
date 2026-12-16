@@ -1,0 +1,11 @@
+name: Docker and SNP tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t variant-tools .
+      - run: docker run --rm -v "$PWD:/work:ro" variant-tools bash scripts/check.sh

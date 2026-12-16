@@ -1,0 +1,33 @@
+2026-12-16T16:31:41Z INFO Start data/prepared/FP_SNPs_10k_GB38_twoAllelsFormat.tsv, pysam 0.24.1
+2026-12-16T16:31:41Z INFO Reading chr1 from line 2
+2026-12-16T16:31:41Z WARNING No direct match: rs2274617 chr1:145899155 T/C genome=G
+2026-12-16T16:31:42Z INFO Reading chr2 from line 812
+2026-12-16T16:31:42Z INFO Reading chr3 from line 1676
+2026-12-16T16:31:42Z INFO Reading chr4 from line 2377
+2026-12-16T16:31:42Z INFO Reading chr5 from line 2979
+2026-12-16T16:31:42Z INFO Reading chr6 from line 3635
+2026-12-16T16:31:42Z INFO Reading chr7 from line 4239
+2026-12-16T16:31:42Z INFO Reading chr8 from line 4765
+2026-12-16T16:31:42Z INFO Reading chr9 from line 5316
+2026-12-16T16:31:42Z INFO Reading chr10 from line 5780
+2026-12-16T16:31:42Z WARNING No direct match: rs4342964 chr10:47420743 T/C genome=G
+2026-12-16T16:31:42Z WARNING No direct match: rs11204215 chr10:47320207 C/A genome=T
+2026-12-16T16:31:42Z WARNING No direct match: rs12414155 chr10:47268342 T/C genome=A
+2026-12-16T16:31:42Z WARNING No direct match: rs2790937 chr10:47099482 G/A genome=T
+2026-12-16T16:31:42Z WARNING No direct match: rs10994675 chr10:46031829 A/G genome=C
+2026-12-16T16:31:42Z INFO Reading chr11 from line 6314
+2026-12-16T16:31:42Z WARNING No direct match: rs527464 chr11:54678670 C/T genome=G
+2026-12-16T16:31:42Z INFO Reading chr12 from line 6828
+2026-12-16T16:31:43Z INFO Reading chr13 from line 7322
+2026-12-16T16:31:43Z INFO Reading chr14 from line 7707
+2026-12-16T16:31:43Z INFO Reading chr15 from line 8062
+2026-12-16T16:31:43Z WARNING No direct match: rs7174982 chr15:22907410 T/C genome=G
+2026-12-16T16:31:43Z WARNING No direct match: rs4778334 chr15:22832212 T/C genome=A
+2026-12-16T16:31:43Z INFO Reading chr16 from line 8370
+2026-12-16T16:31:43Z INFO Reading chr17 from line 8675
+2026-12-16T16:31:43Z INFO Reading chr18 from line 8966
+2026-12-16T16:31:43Z INFO Reading chr19 from line 9266
+2026-12-16T16:31:43Z INFO Reading chr20 from line 9466
+2026-12-16T16:31:43Z INFO Reading chr21 from line 9698
+2026-12-16T16:31:43Z INFO Reading chr22 from line 9864
+2026-12-16T16:31:43Z INFO Done total=10000 allele1_ref=3650 allele2_ref=6341 written=9991 rejected=9

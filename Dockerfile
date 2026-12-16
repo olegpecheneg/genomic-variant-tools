@@ -3,7 +3,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 ENV SOFT=/soft
 
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-    build-essential ca-certificates curl bzip2 cmake pkg-config perl gawk \
+    build-essential diffutils ca-certificates curl bzip2 cmake pkg-config perl gawk \
     zlib1g-dev libbz2-dev liblzma-dev libcurl4-openssl-dev libssl-dev libncurses-dev \
     python3-dev python3-pip python3-venv \
     && python3 -m venv /opt/build-env \
