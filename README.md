@@ -67,7 +67,27 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1 -SkipBuild
 Если 25 пар FASTA/FAI уже находятся в `work/GRCh38.d1.vd1_mainChr/sepChrs`,
 скрипт использует их повторно. При ошибке MD5 проверьте и замените архив в `work`.
 
-## Linux
+## Linux и WSL 2
+
+Из корня проекта в Bash можно собрать образ, проверить инструменты, подготовить GRAF,
+получить референс и воспроизвести результат за один запуск. Нужны Docker и curl.
+В WSL 2 при использовании Docker Desktop включите интеграцию со своим дистрибутивом.
+
+```bash
+bash run.sh
+```
+
+Сценарий использует готовый каталог `/mnt/data/ref/GRCh38.d1.vd1_mainChr/sepChrs`.
+Если его нет, архив загружается в `work/ref`, проверяется MD5 и создаются 25 пар FASTA/FAI.
+Задать иной корень можно командой `REF_ROOT=/path/to/ref bash run.sh`.
+Путь в контейнере остаётся `/ref/GRCh38.d1.vd1_mainChr/sepChrs`. Результаты пишутся
+в `work/results` от имени текущего пользователя.
+
+- `bash run.sh --quick` собирает образ и проверяет программы, тесты и подготовку панели без генома.
+- `bash run.sh --native` запускает анализ на хосте с Python 3.10+, pysam, samtools, awk и curl.
+  Этот режим не проверяет сборку Docker и остальные утилиты образа.
+
+### Ручной запуск с готовым референсом
 
 ```bash
 docker run --rm -v "$PWD:/work:ro" variant-tools:local bash scripts/check.sh

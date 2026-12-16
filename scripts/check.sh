@@ -12,7 +12,4 @@ samtools --help >/dev/null
 perl -MVcf -e 1
 "$ASSIGNREFALT" --help
 python3 -m unittest discover -s tests -v
-tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
-bash scripts/prepare.sh data/raw/FP_SNPs.txt "$tmp/prepared.tsv"
-cmp "$tmp/prepared.tsv" data/prepared/FP_SNPs_10k_GB38_twoAllelsFormat.tsv
+bash tests/test_prepare.sh

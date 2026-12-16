@@ -31,6 +31,20 @@ cmp work/markers.tsv data/prepared/FP_SNPs_10k_GB38_twoAllelsFormat.tsv
 `chr`, к идентификатору — `rs`. Координаты GRCh37 из третьей колонки отбрасываются.
 Файл разделён табуляцией, позиции нумеруются с единицы.
 
+Например, первая запись панели до и после отдельного шага Bash/awk выглядит так.
+
+```text
+rs#	chromosome	GB37_position	GB38_position	allele1	allele2
+2887286	1	1156131	1220751	C	T
+
+#CHROM	POS	ID	allele1	allele2
+chr1	1220751	rs2887286	C	T
+```
+
+Проверить этот этап без Docker, Python и генома можно командой `bash tests/test_prepare.sh`.
+Тест сравнивает результат с сохранённой таблицей, проверяет 22 аутосомы, варианты
+окончаний строк и отказ при потере последней строки исходника.
+
 ## Референс
 
 [Архив GDC](https://gdc.cancer.gov/about-data/data-harmonization-and-generation/gdc-reference-files)
