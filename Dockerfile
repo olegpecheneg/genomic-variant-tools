@@ -60,7 +60,29 @@ RUN mkdir /tmp/build \
     && cd / \
     && rm -rf /tmp/build
 ENV PATH=$SOFT/samtools-1.25/bin:$PATH \
-    SAMTOOLS=$SOFT/samtools-1.25/bin/samtools
+    SAMTOOLS=$SOFT/samtools-1.25/bin/samtools \
+    ACE2SAM=$SOFT/samtools-1.25/bin/ace2sam \
+    BLAST2SAMPL=$SOFT/samtools-1.25/bin/blast2sam.pl \
+    BOWTIE2SAMPL=$SOFT/samtools-1.25/bin/bowtie2sam.pl \
+    EXPORT2SAMPL=$SOFT/samtools-1.25/bin/export2sam.pl \
+    FASTASANITIZEPL=$SOFT/samtools-1.25/bin/fasta-sanitize.pl \
+    INTERPOLATE_SAMPL=$SOFT/samtools-1.25/bin/interpolate_sam.pl \
+    MAQ2SAMLONG=$SOFT/samtools-1.25/bin/maq2sam-long \
+    MAQ2SAMSHORT=$SOFT/samtools-1.25/bin/maq2sam-short \
+    MD5FA=$SOFT/samtools-1.25/bin/md5fa \
+    MD5SUMLITE=$SOFT/samtools-1.25/bin/md5sum-lite \
+    NOVO2SAMPL=$SOFT/samtools-1.25/bin/novo2sam.pl \
+    PLOTAMPLICONSTATS=$SOFT/samtools-1.25/bin/plot-ampliconstats \
+    PLOTBAMSTATS=$SOFT/samtools-1.25/bin/plot-bamstats \
+    PSL2SAMPL=$SOFT/samtools-1.25/bin/psl2sam.pl \
+    SAM2VCFPL=$SOFT/samtools-1.25/bin/sam2vcf.pl \
+    SAMTOOLSPL=$SOFT/samtools-1.25/bin/samtools.pl \
+    SEQ_CACHE_POPULATEPL=$SOFT/samtools-1.25/bin/seq_cache_populate.pl \
+    SEQ_CACHE_POPULATEPY=$SOFT/samtools-1.25/bin/seq_cache_populate.py \
+    SOAP2SAMPL=$SOFT/samtools-1.25/bin/soap2sam.pl \
+    WGSIM=$SOFT/samtools-1.25/bin/wgsim \
+    WGSIM_EVALPL=$SOFT/samtools-1.25/bin/wgsim_eval.pl \
+    ZOOM2SAMPL=$SOFT/samtools-1.25/bin/zoom2sam.pl
 
 # BCFtools 1.25 (2026-10-27)
 RUN mkdir /tmp/build \
@@ -75,6 +97,16 @@ RUN mkdir /tmp/build \
     && rm -rf /tmp/build
 ENV PATH=$SOFT/bcftools-1.25/bin:$PATH \
     BCFTOOLS=$SOFT/bcftools-1.25/bin/bcftools \
+    COLORCHRSPL=$SOFT/bcftools-1.25/bin/color-chrs.pl \
+    GFF2GFF=$SOFT/bcftools-1.25/bin/gff2gff \
+    GFF2GFFPY=$SOFT/bcftools-1.25/bin/gff2gff.py \
+    GUESSPLOIDYPY=$SOFT/bcftools-1.25/bin/guess-ploidy.py \
+    PLOTROHPY=$SOFT/bcftools-1.25/bin/plot-roh.py \
+    PLOTVCFSTATS=$SOFT/bcftools-1.25/bin/plot-vcfstats \
+    ROHVIZ=$SOFT/bcftools-1.25/bin/roh-viz \
+    RUNROHPL=$SOFT/bcftools-1.25/bin/run-roh.pl \
+    VCFUTILSPL=$SOFT/bcftools-1.25/bin/vcfutils.pl \
+    VRFSVARIANCES=$SOFT/bcftools-1.25/bin/vrfs-variances \
     BCFTOOLS_PLUGINS=$SOFT/bcftools-1.25/libexec/bcftools
 
 # VCFtools 0.1.17 (2025-05-15)
@@ -90,6 +122,30 @@ RUN mkdir /tmp/build \
     && rm -rf /tmp/build
 ENV PATH=$SOFT/vcftools-0.1.17/bin:$PATH \
     VCFTOOLS=$SOFT/vcftools-0.1.17/bin/vcftools \
+    FILLAA=$SOFT/vcftools-0.1.17/bin/fill-aa \
+    FILLANAC=$SOFT/vcftools-0.1.17/bin/fill-an-ac \
+    FILLFS=$SOFT/vcftools-0.1.17/bin/fill-fs \
+    FILLREFMD5=$SOFT/vcftools-0.1.17/bin/fill-ref-md5 \
+    VCFANNOTATE=$SOFT/vcftools-0.1.17/bin/vcf-annotate \
+    VCFCOMPARE=$SOFT/vcftools-0.1.17/bin/vcf-compare \
+    VCFCONCAT=$SOFT/vcftools-0.1.17/bin/vcf-concat \
+    VCFCONSENSUS=$SOFT/vcftools-0.1.17/bin/vcf-consensus \
+    VCFCONTRAST=$SOFT/vcftools-0.1.17/bin/vcf-contrast \
+    VCFCONVERT=$SOFT/vcftools-0.1.17/bin/vcf-convert \
+    VCFFIXNEWLINES=$SOFT/vcftools-0.1.17/bin/vcf-fix-newlines \
+    VCFFIXPLOIDY=$SOFT/vcftools-0.1.17/bin/vcf-fix-ploidy \
+    VCFINDELSTATS=$SOFT/vcftools-0.1.17/bin/vcf-indel-stats \
+    VCFISEC=$SOFT/vcftools-0.1.17/bin/vcf-isec \
+    VCFMERGE=$SOFT/vcftools-0.1.17/bin/vcf-merge \
+    VCFPHASEDJOIN=$SOFT/vcftools-0.1.17/bin/vcf-phased-join \
+    VCFQUERY=$SOFT/vcftools-0.1.17/bin/vcf-query \
+    VCFSHUFFLECOLS=$SOFT/vcftools-0.1.17/bin/vcf-shuffle-cols \
+    VCFSORT=$SOFT/vcftools-0.1.17/bin/vcf-sort \
+    VCFSTATS=$SOFT/vcftools-0.1.17/bin/vcf-stats \
+    VCFSUBSET=$SOFT/vcftools-0.1.17/bin/vcf-subset \
+    VCFTOTAB=$SOFT/vcftools-0.1.17/bin/vcf-to-tab \
+    VCFTSTV=$SOFT/vcftools-0.1.17/bin/vcf-tstv \
+    VCFVALIDATOR=$SOFT/vcftools-0.1.17/bin/vcf-validator \
     PERL5LIB=$SOFT/vcftools-0.1.17/share/perl5
 
 # pysam 0.24.1 (2026-09-07)
