@@ -5,8 +5,9 @@ ENV SOFT=/soft
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     build-essential ca-certificates curl bzip2 cmake pkg-config perl gawk \
     zlib1g-dev libbz2-dev liblzma-dev libcurl4-openssl-dev libssl-dev libncurses-dev \
-    python3-dev python3-pip \
-    && python3 -m pip install --no-cache-dir setuptools==80.9.0 Cython==3.1.6 \
+    python3-dev python3-pip python3-venv \
+    && python3 -m venv /opt/build-env \
+    && /opt/build-env/bin/python -m pip install --no-cache-dir setuptools==80.9.0 Cython==3.1.6 \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /work
@@ -90,3 +91,23 @@ RUN mkdir /tmp/build \
 ENV PATH=$SOFT/vcftools-0.1.17/bin:$PATH \
     VCFTOOLS=$SOFT/vcftools-0.1.17/bin/vcftools \
     PERL5LIB=$SOFT/vcftools-0.1.17/share/perl5
+
+# pysam 0.24.1 (2026-09-07)
+# Extension modules link against earlier modules, so build them in dependency order.
+ENV PYTHONPATH=$SOFT/pysam-0.24.1
+RUN mkdir /tmp/build \
+    && cd /tmp/build \
+    && curl -fsSL --retry 3 https://files.pythonhosted.org/packages/01/d0/e9271669f97ce454d1aa97f9ce0d3e84376295f352ad6c5d2c3998e38f66/pysam-0.24.1.tar.gz -o source.tar \
+    && echo "90f612afccdb454d2447ecb5229266c6e7f991093deed4ed0a791db01f7fc994  source.tar" | sha256sum -c - \
+    && tar xf source.tar --strip-components=1 \
+    && HTSLIB_MODE=external HTSLIB_INCLUDE_DIR="$HTS_PREFIX/include" HTSLIB_LIBRARY_DIR="$HTS_PREFIX/lib" \
+       CFLAGS="-O1 -g0" /opt/build-env/bin/python setup.py build --build-lib="$PYTHONPATH" \
+    && cd / && rm -rf /tmp/build \
+    && python3 -c 'import pysam; assert pysam.__version__ == "0.24.1"'
+
+# assign-ref-alt 1.0.0 (2026-12-16)
+COPY src/assign_ref_alt.py /soft/assign-ref-alt-1.0.0/bin/assign-ref-alt
+ENV PATH=$SOFT/assign-ref-alt-1.0.0/bin:$PATH \
+    ASSIGNREFALT=$SOFT/assign-ref-alt-1.0.0/bin/assign-ref-alt
+RUN chmod +x "$ASSIGNREFALT" && "$ASSIGNREFALT" --help >/dev/null
+CMD ["/bin/bash"]
