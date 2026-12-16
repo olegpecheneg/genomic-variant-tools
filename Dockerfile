@@ -46,3 +46,32 @@ ENV PATH=$SOFT/htslib-1.25/bin:$PATH \
     REFCACHE=$SOFT/htslib-1.25/bin/ref-cache \
     LD_LIBRARY_PATH=$SOFT/htslib-1.25/lib:$LD_LIBRARY_PATH \
     HTS_PREFIX=$SOFT/htslib-1.25
+
+# SAMtools 1.25 (2026-10-27)
+RUN mkdir /tmp/build \
+    && cd /tmp/build \
+    && curl -fsSL --retry 3 https://github.com/samtools/samtools/releases/download/1.25/samtools-1.25.tar.bz2 -o source.tar \
+    && echo "8bbd2b3cb447953149a74ab0b00e3ec4e88a789a27b8373a31fa6b5b2dee02b1  source.tar" | sha256sum -c - \
+    && tar xf source.tar --strip-components=1 \
+    && ./configure --prefix=$SOFT/samtools-1.25 --with-htslib=$HTS_PREFIX \
+    && make -j"$(nproc)" \
+    && make install \
+    && cd / \
+    && rm -rf /tmp/build
+ENV PATH=$SOFT/samtools-1.25/bin:$PATH \
+    SAMTOOLS=$SOFT/samtools-1.25/bin/samtools
+
+# BCFtools 1.25 (2026-10-27)
+RUN mkdir /tmp/build \
+    && cd /tmp/build \
+    && curl -fsSL --retry 3 https://github.com/samtools/bcftools/releases/download/1.25/bcftools-1.25.tar.bz2 -o source.tar \
+    && echo "f96e583d2315998645bb56756f1c8f230c489512db2655b0f623198ebc8a2d99  source.tar" | sha256sum -c - \
+    && tar xf source.tar --strip-components=1 \
+    && ./configure --prefix=$SOFT/bcftools-1.25 --with-htslib=$HTS_PREFIX \
+    && make -j"$(nproc)" \
+    && make install \
+    && cd / \
+    && rm -rf /tmp/build
+ENV PATH=$SOFT/bcftools-1.25/bin:$PATH \
+    BCFTOOLS=$SOFT/bcftools-1.25/bin/bcftools \
+    BCFTOOLS_PLUGINS=$SOFT/bcftools-1.25/libexec/bcftools
