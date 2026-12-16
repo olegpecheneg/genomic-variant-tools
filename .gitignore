@@ -1,0 +1,7 @@
+/work/
+/ref/
+*.fa
+*.fai
+*.tar.gz
+__pycache__/
+*.pyc
