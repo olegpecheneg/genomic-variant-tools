@@ -24,6 +24,7 @@ def extract(stream, folder):
                 if name in MAIN:
                     target = (folder / (name + ".fa")).open("xb")
                     seen.add(name)
+                    print(f"Extracting {name} ({len(seen)}/{len(MAIN)})", flush=True)
             if target:
                 target.write(line)
     finally:
@@ -31,7 +32,8 @@ def extract(stream, folder):
             target.close()
     if seen != MAIN:
         raise ValueError(f"Missing chromosomes: {sorted(MAIN - seen)}")
-    for path in sorted(folder.glob("*.fa")):
+    for i, path in enumerate(sorted(folder.glob("*.fa")), 1):
+        print(f"Indexing {path.name} ({i}/{len(MAIN)})", flush=True)
         pysam.faidx(str(path))
 
 
@@ -40,6 +42,7 @@ def main():
     parser.add_argument("--archive", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
+    print(f"Checking MD5 of {args.archive}", flush=True)
     digest = hashlib.md5()
     with args.archive.open("rb") as source:
         for block in iter(lambda: source.read(2**20), b""):

@@ -39,12 +39,25 @@ ref="$root/$folder"
 if [[ ! -d "$ref" ]]; then
     archive=GRCh38.d1.vd1.fa.tar.gz
     if [[ ! -f "$root/$archive" ]]; then
-        tmp=$(mktemp "$root/archive.XXXXXX")
-        trap 'rm -f "$tmp"' EXIT
-        curl -fL --retry 3 https://api.gdc.cancer.gov/data/254f697d-310d-4d7d-a27b-27fbf767a834 -o "$tmp"
-        echo "3ffbcfe2d05d43206f57f81ebb251dc9  $tmp" | md5sum -c -
-        mv "$tmp" "$root/$archive"
-        trap - EXIT
+        part="$root/$archive.part"
+        for attempt in {1..5}; do
+            if [[ -f "$part" && $(stat -c %s "$part") -ge 875292571 ]]; then break; fi
+            echo "GDC attempt $attempt/5"
+            if curl -fL -C - --connect-timeout 30 --speed-limit 1024 --speed-time 45 \
+                -o "$part" https://api.gdc.cancer.gov/data/254f697d-310d-4d7d-a27b-27fbf767a834; then
+                break
+            fi
+            if (( attempt < 5 )); then sleep 5; fi
+        done
+        if [[ ! -f "$part" || $(stat -c %s "$part") -ne 875292571 ]]; then
+            echo "Incomplete download. Run again to resume $part" >&2
+            exit 1
+        fi
+        if ! echo "3ffbcfe2d05d43206f57f81ebb251dc9  $part" | md5sum -c -; then
+            echo "Move $part aside before restarting." >&2
+            exit 1
+        fi
+        mv "$part" "$root/$archive"
     fi
     if (( native )); then
         python3 scripts/prepare_reference.py --archive "$root/$archive" --out "$ref"
